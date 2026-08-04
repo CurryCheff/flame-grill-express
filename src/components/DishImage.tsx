@@ -24,6 +24,7 @@ interface DishImageProps {
 
 export function DishImage({ src, alt, category, className = "" }: DishImageProps) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (!src || failed) {
     return (
@@ -40,12 +41,18 @@ export function DishImage({ src, alt, category, className = "" }: DishImageProps
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      className={className}
-      onError={() => setFailed(true)}
-    />
+    <div className={`relative overflow-hidden ${className}`}>
+      {!loaded && <div className="skeleton absolute inset-0" aria-hidden="true" />}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className={`h-full w-full object-cover transition-all duration-500 group-hover:scale-110 ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+      />
+    </div>
   );
 }

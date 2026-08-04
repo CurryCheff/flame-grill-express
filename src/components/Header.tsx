@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
@@ -13,6 +13,17 @@ const navItems = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const { itemCount } = useCart();
+  const [bump, setBump] = useState(false);
+  const prevCount = useRef(itemCount);
+
+  useEffect(() => {
+    if (itemCount !== prevCount.current) {
+      prevCount.current = itemCount;
+      setBump(true);
+      const t = setTimeout(() => setBump(false), 350);
+      return () => clearTimeout(t);
+    }
+  }, [itemCount]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium transition-colors hover:text-primary ${
@@ -46,7 +57,11 @@ export function Header() {
           >
             🛒 <span className="hidden sm:inline">Cart</span>
             {itemCount > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-mustard text-xs font-bold text-charcoal">
+              <span
+                className={`absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-mustard text-xs font-bold text-charcoal ${
+                  bump ? "animate-badge-bump" : ""
+                }`}
+              >
                 {itemCount}
               </span>
             )}
@@ -73,7 +88,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-black/5 bg-cream px-4 py-3 md:hidden">
+        <nav className="animate-nav-slide-down flex flex-col gap-1 border-t border-black/5 bg-cream px-4 py-3 md:hidden">
           {navItems.map((item) => (
             <NavLink
               key={item.to}

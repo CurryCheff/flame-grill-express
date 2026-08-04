@@ -15,7 +15,7 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
   }
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
       <div className="relative">
         <DishImage
           src={item.image}
@@ -48,7 +48,7 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
           onClick={handleAdd}
           className={`mt-4 w-full rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
             justAdded
-              ? "bg-green-600 text-white"
+              ? "animate-added-pop bg-green-600 text-white"
               : "bg-primary text-white hover:bg-primary-dark"
           }`}
         >

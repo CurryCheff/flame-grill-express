@@ -1,5 +1,6 @@
 import { categories, menu } from "../data/menu";
 import { MenuItemCard } from "../components/MenuItemCard";
+import { Reveal } from "../components/Reveal";
 
 export function Menu() {
   return (
@@ -38,12 +39,16 @@ export function Menu() {
           const items = menu.filter((item) => item.category === cat.id);
           return (
             <section key={cat.id} id={cat.id} className="scroll-mt-32 py-6">
-              <h2 className="font-display text-2xl font-extrabold text-charcoal">
-                {cat.label}
-              </h2>
+              <Reveal>
+                <h2 className="font-display text-2xl font-extrabold text-charcoal">
+                  {cat.label}
+                </h2>
+              </Reveal>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((item) => (
-                  <MenuItemCard key={item.id} item={item} />
+                {items.map((item, i) => (
+                  <Reveal key={item.id} className="h-full" delay={(i % 3) * 80}>
+                    <MenuItemCard item={item} />
+                  </Reveal>
                 ))}
               </div>
             </section>

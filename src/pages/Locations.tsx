@@ -1,3 +1,4 @@
+import { Reveal } from "../components/Reveal";
 import { restaurant } from "../data/restaurant";
 
 export function Locations() {
@@ -15,55 +16,61 @@ export function Locations() {
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl shadow-[var(--shadow-card)]">
-          <iframe
-            title={`Map showing ${restaurant.name} location`}
-            src={embedUrl}
-            className="h-80 w-full border-0 lg:h-full lg:min-h-[360px]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
+        <Reveal>
+          <div className="overflow-hidden rounded-2xl shadow-[var(--shadow-card)]">
+            <iframe
+              title={`Map showing ${restaurant.name} location`}
+              src={embedUrl}
+              className="h-80 w-full border-0 lg:h-full lg:min-h-[360px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </Reveal>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-2xl bg-white p-6 shadow-[var(--shadow-card)]">
-            <h2 className="font-display text-lg font-bold text-charcoal">
-              📍 Harare CBD
-            </h2>
-            <p className="mt-2 text-sm text-charcoal/70">{restaurant.address}</p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-primary-dark"
-              >
-                Get Directions
-              </a>
-              <a
-                href={`tel:${restaurant.phoneE164}`}
-                className="rounded-full border-2 border-charcoal/15 px-5 py-2.5 text-sm font-bold text-charcoal hover:border-primary hover:text-primary"
-              >
-                Call the Store
-              </a>
+          <Reveal delay={100}>
+            <div className="rounded-2xl bg-white p-6 shadow-[var(--shadow-card)]">
+              <h2 className="font-display text-lg font-bold text-charcoal">
+                📍 Harare CBD
+              </h2>
+              <p className="mt-2 text-sm text-charcoal/70">{restaurant.address}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition-transform hover:scale-105 hover:bg-primary-dark"
+                >
+                  Get Directions
+                </a>
+                <a
+                  href={`tel:${restaurant.phoneE164}`}
+                  className="rounded-full border-2 border-charcoal/15 px-5 py-2.5 text-sm font-bold text-charcoal transition-colors hover:border-primary hover:text-primary"
+                >
+                  Call the Store
+                </a>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-2xl bg-white p-6 shadow-[var(--shadow-card)]">
-            <h2 className="font-display text-lg font-bold text-charcoal">
-              🕒 Opening Hours
-            </h2>
-            <table className="mt-3 w-full text-sm">
-              <tbody>
-                {restaurant.hours.map((h) => (
-                  <tr key={h.day} className="border-t border-black/5 first:border-t-0">
-                    <td className="py-2.5 font-semibold text-charcoal">{h.day}</td>
-                    <td className="py-2.5 text-right text-charcoal/70">{h.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Reveal delay={200}>
+            <div className="rounded-2xl bg-white p-6 shadow-[var(--shadow-card)]">
+              <h2 className="font-display text-lg font-bold text-charcoal">
+                🕒 Opening Hours
+              </h2>
+              <table className="mt-3 w-full text-sm">
+                <tbody>
+                  {restaurant.hours.map((h) => (
+                    <tr key={h.day} className="border-t border-black/5 first:border-t-0">
+                      <td className="py-2.5 font-semibold text-charcoal">{h.day}</td>
+                      <td className="py-2.5 text-right text-charcoal/70">{h.time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
         </div>
       </div>
     </div>

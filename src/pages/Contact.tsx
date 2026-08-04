@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Reveal } from "../components/Reveal";
 import { restaurant } from "../data/restaurant";
 
 export function Contact() {
@@ -34,44 +35,46 @@ export function Contact() {
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-5">
-        <div className="lg:col-span-2 flex flex-col gap-4">
-          <a
-            href={`tel:${restaurant.phoneE164}`}
-            className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
-          >
-            <span className="text-2xl">📞</span>
-            <div>
-              <p className="font-display font-bold text-charcoal">Call Us</p>
-              <p className="text-sm text-charcoal/70">{restaurant.phoneDisplay}</p>
-            </div>
-          </a>
+        <Reveal className="lg:col-span-2">
+          <div className="flex flex-col gap-4">
+            <a
+              href={`tel:${restaurant.phoneE164}`}
+              className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+            >
+              <span className="text-2xl">📞</span>
+              <div>
+                <p className="font-display font-bold text-charcoal">Call Us</p>
+                <p className="text-sm text-charcoal/70">{restaurant.phoneDisplay}</p>
+              </div>
+            </a>
 
-          <a
-            href={`https://wa.me/${restaurant.whatsappNumber}`}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
-          >
-            <span className="text-2xl">💬</span>
-            <div>
-              <p className="font-display font-bold text-charcoal">WhatsApp</p>
-              <p className="text-sm text-charcoal/70">Chat with the store directly</p>
-            </div>
-          </a>
+            <a
+              href={`https://wa.me/${restaurant.whatsappNumber}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+            >
+              <span className="text-2xl">💬</span>
+              <div>
+                <p className="font-display font-bold text-charcoal">WhatsApp</p>
+                <p className="text-sm text-charcoal/70">Chat with the store directly</p>
+              </div>
+            </a>
 
-          <a
-            href={`mailto:${restaurant.email}`}
-            className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
-          >
-            <span className="text-2xl">✉️</span>
-            <div>
-              <p className="font-display font-bold text-charcoal">Email</p>
-              <p className="text-sm text-charcoal/70">{restaurant.email}</p>
-            </div>
-          </a>
-        </div>
+            <a
+              href={`mailto:${restaurant.email}`}
+              className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+            >
+              <span className="text-2xl">✉️</span>
+              <div>
+                <p className="font-display font-bold text-charcoal">Email</p>
+                <p className="text-sm text-charcoal/70">{restaurant.email}</p>
+              </div>
+            </a>
+          </div>
+        </Reveal>
 
-        <div className="lg:col-span-3">
+        <Reveal className="lg:col-span-3" delay={100}>
           {sent ? (
             <div className="flex h-full flex-col items-center justify-center rounded-2xl bg-white p-8 text-center shadow-[var(--shadow-card)]">
               <div className="text-5xl">✅</div>
@@ -152,7 +155,7 @@ export function Contact() {
               </button>
             </form>
           )}
-        </div>
+        </Reveal>
       </div>
     </div>
   );
