@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { Logo } from "./Logo";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -35,10 +36,11 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
         <NavLink
           to="/"
-          className="font-display text-lg font-extrabold tracking-tight text-charcoal"
+          className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-charcoal"
           onClick={() => setOpen(false)}
         >
-          🔥 Flame Grill <span className="text-primary">Express</span>
+          <Logo className="h-7 w-7 flex-shrink-0" />
+          Flame Grill <span className="text-primary">Express</span>
         </NavLink>
 
         <nav className="hidden items-center gap-6 md:flex">

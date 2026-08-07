@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Reveal } from "../components/Reveal";
 import { restaurant } from "../data/restaurant";
+import { buildInquiryMailtoUrl, buildInquiryWhatsAppUrl } from "../utils/inquiry";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -49,7 +50,7 @@ export function Contact() {
             </a>
 
             <a
-              href={`https://wa.me/${restaurant.whatsappNumber}`}
+              href={buildInquiryWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
@@ -62,7 +63,7 @@ export function Contact() {
             </a>
 
             <a
-              href={`mailto:${restaurant.email}`}
+              href={buildInquiryMailtoUrl()}
               className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
             >
               <span className="text-2xl">✉️</span>
