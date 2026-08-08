@@ -1,0 +1,9 @@
+{
+  "name": "Hand-Cut Chips",
+  "category": "sides",
+  "price": 2.0,
+  "description": "Golden, crispy hand-cut potato chips, salted to order.",
+  "image": "/images/menu/chips.jpg",
+  "popular": false,
+  "order": 10
+}

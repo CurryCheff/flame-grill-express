@@ -1,0 +1,9 @@
+{
+  "name": "Flame-Grilled Quarter Chicken",
+  "category": "mains",
+  "price": 5.5,
+  "description": "Our signature peri-peri marinated quarter chicken, flame-grilled to order, served with chips and coleslaw.",
+  "image": "",
+  "popular": true,
+  "order": 10
+}

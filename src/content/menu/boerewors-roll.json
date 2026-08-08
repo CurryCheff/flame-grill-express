@@ -1,0 +1,9 @@
+{
+  "name": "Beef Boerewors Roll",
+  "category": "mains",
+  "price": 3.5,
+  "description": "Grilled boerewors in a fresh roll with tomato relish and grilled onions.",
+  "image": "",
+  "popular": false,
+  "order": 30
+}

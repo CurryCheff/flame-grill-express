@@ -1,0 +1,55 @@
+backend:
+  name: github
+  repo: CurryCheff/flame-grill-express
+  branch: main
+  base_url: https://flame-grill-express-blond.vercel.app
+  auth_endpoint: api/auth
+
+publish_mode: simple
+
+media_folder: "public/images/menu"
+public_folder: "/images/menu"
+
+collections:
+  - name: "settings"
+    label: "Restaurant Settings"
+    files:
+      - name: "restaurant"
+        label: "Restaurant Info"
+        file: "src/content/settings/restaurant.json"
+        fields:
+          - { label: "Restaurant Name", name: "name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Phone (display)", name: "phoneDisplay", widget: "string", hint: "e.g. +263 77 366 3475" }
+          - { label: "Phone (E.164, for tap-to-call)", name: "phoneE164", widget: "string", hint: "e.g. +263773663475, no spaces" }
+          - { label: "WhatsApp Number", name: "whatsappNumber", widget: "string", hint: "Country code + number, no + and no spaces, e.g. 263773663475" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Address", name: "address", widget: "string" }
+          - { label: "Maps Search Query", name: "mapsQuery", widget: "string", hint: "Usually the same as the address" }
+          - label: "Opening Hours"
+            name: "hours"
+            widget: "list"
+            fields:
+              - { label: "Day(s)", name: "day", widget: "string" }
+              - { label: "Time", name: "time", widget: "string" }
+
+  - name: "menu"
+    label: "Menu Items"
+    folder: "src/content/menu"
+    create: true
+    identifier_field: "name"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Starters", value: "starters" }
+          - { label: "Mains", value: "mains" }
+          - { label: "Sides", value: "sides" }
+          - { label: "Drinks", value: "drinks" }
+      - { label: "Price (USD)", name: "price", widget: "number", value_type: "float" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Photo", name: "image", widget: "image", required: false, hint: "Leave blank to use a branded placeholder icon instead" }
+      - { label: "Mark as Popular", name: "popular", widget: "boolean", default: false, required: false }
+      - { label: "Sort order (lower shows first within its category)", name: "order", widget: "number", value_type: "int", default: 100 }

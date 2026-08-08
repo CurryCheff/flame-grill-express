@@ -1,0 +1,9 @@
+{
+  "name": "Zambezi Flame Burger",
+  "category": "mains",
+  "price": 4.8,
+  "description": "Flame-grilled beef patty, melted cheddar, lettuce, tomato and house peri-peri mayo in a toasted bun.",
+  "image": "/images/menu/zambezi-burger.jpg",
+  "popular": true,
+  "order": 40
+}

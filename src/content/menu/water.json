@@ -1,0 +1,9 @@
+{
+  "name": "Still Water (500ml)",
+  "category": "drinks",
+  "price": 0.8,
+  "description": "Chilled still water.",
+  "image": "",
+  "popular": false,
+  "order": 30
+}

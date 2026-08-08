@@ -1,0 +1,9 @@
+{
+  "name": "Chicken Gizzards & Chips",
+  "category": "starters",
+  "price": 4.0,
+  "description": "Peri-peri grilled gizzards, tender and smoky, served with a side of hand-cut chips.",
+  "image": "/images/menu/chicken-gizzards.jpg",
+  "popular": true,
+  "order": 30
+}

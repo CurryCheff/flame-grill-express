@@ -1,0 +1,9 @@
+{
+  "name": "Sautéed Muriwo",
+  "category": "sides",
+  "price": 1.8,
+  "description": "Traditional leafy greens sautéed with onion and tomato, Zimbabwean home-style.",
+  "image": "/images/menu/muriwo.jpg",
+  "popular": false,
+  "order": 30
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Creamy Coleslaw",
+  "category": "sides",
+  "price": 1.5,
+  "description": "Fresh cabbage and carrot slaw in a light creamy dressing.",
+  "image": "",
+  "popular": false,
+  "order": 20
+}

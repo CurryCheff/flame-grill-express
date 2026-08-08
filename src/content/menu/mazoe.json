@@ -1,0 +1,9 @@
+{
+  "name": "Mazoe Orange Crush",
+  "category": "drinks",
+  "price": 1.2,
+  "description": "Ice-cold Zimbabwe's favourite orange cordial, served chilled.",
+  "image": "/images/menu/mazoe.jpg",
+  "popular": true,
+  "order": 10
+}
